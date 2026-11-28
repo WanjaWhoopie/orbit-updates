@@ -1,10 +1,10 @@
 {
-  "versionCode": 4,
-  "versionName": "0.2.2",
-  "apkUrl": "https://wanjawhoopie.github.io/orbit-updates/orbit-0.2.2.apk",
-  "sha256": "12be79cf7e73bc1c0d7fea65d51a2bd8d729653e4d61415e91f18789ad180480",
-  "sizeBytes": 53488067,
+  "versionCode": 5,
+  "versionName": "0.2.3",
+  "apkUrl": "https://wanjawhoopie.github.io/orbit-updates/orbit-0.2.3.apk",
+  "sha256": "3c31f19d7a81cd4caf0b3f162dbcd02b0ae57ddf8a5779e8663b187cea49bb4e",
+  "sizeBytes": 53504455,
   "minSdk": 26,
-  "notes": "Orbit 0.2.2\n\nInbox: swipe a held message left to dismiss it, or hold one to start picking and clear several with the bin. Either way you get a few seconds to undo, which nothing else offers once a message is dismissed.\n\nSettings: import a CSV Orbit exported, so a new phone starts with your history instead of an empty ledger. Anything already here is recognised and skipped, so importing the same file twice changes nothing.",
-  "publishedAt": "2026-11-12T07:46:04Z"
+  "notes": "Orbit 0.2.3\n\nPending: tap a transaction's icon or hold it to tick it, then confirm several at once or give them one category. Imported messages that found a category, including ones read later by a format you taught, no longer wait under Pending.\n\nFixes: messages without a printed date (such as Fuliza) are dated when they arrived, not when imported; earlier imports are corrected automatically. Reconcile keeps your MoMo statement when you open a transaction and come back.",
+  "publishedAt": "2026-11-28T22:02:22Z"
 }

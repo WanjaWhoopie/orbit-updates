@@ -1,10 +1,10 @@
 {
-  "versionCode": 5,
-  "versionName": "0.2.3",
-  "apkUrl": "https://wanjawhoopie.github.io/orbit-updates/orbit-0.2.3.apk",
-  "sha256": "3c31f19d7a81cd4caf0b3f162dbcd02b0ae57ddf8a5779e8663b187cea49bb4e",
-  "sizeBytes": 53504455,
+  "versionCode": 6,
+  "versionName": "0.2.4",
+  "apkUrl": "https://wanjawhoopie.github.io/orbit-updates/orbit-0.2.4.apk",
+  "sha256": "b18196e922bb284386395d7666b0bbde4d95d362705987f9690c899aae8f21ac",
+  "sizeBytes": 53471683,
   "minSdk": 26,
-  "notes": "Orbit 0.2.3\n\nPending: tap a transaction's icon or hold it to tick it, then confirm several at once or give them one category. Imported messages that found a category, including ones read later by a format you taught, no longer wait under Pending.\n\nFixes: messages without a printed date (such as Fuliza) are dated when they arrived, not when imported; earlier imports are corrected automatically. Reconcile keeps your MoMo statement when you open a transaction and come back.",
-  "publishedAt": "2026-11-28T22:02:22Z"
+  "notes": "Orbit 0.2.4\n\nForgot your PIN? The PIN screen now has 'Forgot PIN? Use your phone's screen lock'. Confirm with your phone's own PIN, pattern or fingerprint, choose a new Orbit PIN, and all your data stays. It works even during a 'Too many tries' wait. New versions now also show on the PIN screen, so you can update without unlocking.",
+  "publishedAt": "2026-11-29T06:56:19Z"
 }

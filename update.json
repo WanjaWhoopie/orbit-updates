@@ -1,10 +1,10 @@
 {
-  "versionCode": 6,
-  "versionName": "0.2.4",
-  "apkUrl": "https://wanjawhoopie.github.io/orbit-updates/orbit-0.2.4.apk",
-  "sha256": "b18196e922bb284386395d7666b0bbde4d95d362705987f9690c899aae8f21ac",
-  "sizeBytes": 53471683,
+  "versionCode": 7,
+  "versionName": "0.2.5",
+  "apkUrl": "https://wanjawhoopie.github.io/orbit-updates/orbit-0.2.5.apk",
+  "sha256": "8ee64955365acbe1b598d177eab3e843b2641f6ea1b4ccd74d574b5daa385597",
+  "sizeBytes": 53504455,
   "minSdk": 26,
-  "notes": "Orbit 0.2.4\n\nForgot your PIN? The PIN screen now has 'Forgot PIN? Use your phone's screen lock'. Confirm with your phone's own PIN, pattern or fingerprint, choose a new Orbit PIN, and all your data stays. It works even during a 'Too many tries' wait. New versions now also show on the PIN screen, so you can update without unlocking.",
-  "publishedAt": "2026-11-29T06:56:19Z"
+  "notes": "Orbit 0.2.5\n\n- Fill a balance gap step by step: tap a gap to add what's missing; save part of it and the form comes back with the rest.\n- A gap you can't explain can be accepted as is, with a reason.\n- MoMo statement lines say which gap they fill, and can be added in one tap.\n- The starting balance now comes from the account's first balance message.\n- A message that arrives for a transaction imported from CSV is attached to it, with its balance.\n- Settings > Sync message dates puts messages back",
+  "publishedAt": "2026-11-29T20:39:17Z"
 }

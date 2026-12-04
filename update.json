@@ -1,10 +1,10 @@
 {
-  "versionCode": 9,
-  "versionName": "0.3.0",
-  "apkUrl": "https://wanjawhoopie.github.io/orbit-updates/orbit-0.3.0.apk",
-  "sha256": "2e3c42d4035becf2ebff0de38b95b3beab25916151f130dc8834726b6ffd2088",
-  "sizeBytes": 53586571,
+  "versionCode": 10,
+  "versionName": "0.3.1",
+  "apkUrl": "https://wanjawhoopie.github.io/orbit-updates/orbit-0.3.1.apk",
+  "sha256": "466669f14002abc51986601c04e9cdb3e9cde111ac3d9a1b96c4773d2520c561",
+  "sizeBytes": 53603663,
   "minSdk": 26,
-  "notes": "Orbit 0.3.0\n\n- Link a category to a project: on the project, choose the categories that go to it. Putting a transaction under one of them fills in the project, however the category was set.\n- When you link, Orbit offers to tag that category's past transactions that have no project.\n- Pick a project right from the transaction view; picking one puts its categories first, outlined.\n- Reorder accounts in Wallet > Accounts by dragging the handle; Home follows the order.\n- The transaction card shows t",
-  "publishedAt": "2026-12-04T09:16:22Z"
+  "notes": "Orbit 0.3.1\n\n- What's new now walks through 0.3.0 and 0.2.6: linking a category to a project, putting accounts in order, updates that finish on their own, the Wallet tab, ignoring codes and notices, Reports by account, and teaching an extra fee and a date.\n- Notifications show the Orbit mark instead of a message bubble.",
+  "publishedAt": "2026-12-04T10:26:59Z"
 }

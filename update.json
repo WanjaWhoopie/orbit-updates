@@ -1,10 +1,10 @@
 {
-  "versionCode": 8,
-  "versionName": "0.2.6",
-  "apkUrl": "https://wanjawhoopie.github.io/orbit-updates/orbit-0.2.6.apk",
-  "sha256": "7ae091e9cf324158102f687814ba285fe86a45ba55cc0bdb3d5c468c64cf242e",
-  "sizeBytes": 53569991,
+  "versionCode": 9,
+  "versionName": "0.3.0",
+  "apkUrl": "https://wanjawhoopie.github.io/orbit-updates/orbit-0.3.0.apk",
+  "sha256": "2e3c42d4035becf2ebff0de38b95b3beab25916151f130dc8834726b6ffd2088",
+  "sizeBytes": 53586571,
   "minSdk": 26,
-  "notes": "Orbit 0.2.6\n\n- Accounts, categories, budgets and projects now sit under one Wallet tab.\n- Reports can be read one account at a time.\n- \"Ignore messages like this\" stops codes and notices from being held again.\n- Equity Bank: more messages read, dollars included, with the SMS charge counted in the fee.\n- Teach a format: tag an extra fee, and use the date written in the message.\n- Home: a clearer Pending filter and one filter button.\n- A sender and its formats open as a full page.",
-  "publishedAt": "2026-12-02T19:11:10Z"
+  "notes": "Orbit 0.3.0\n\n- Link a category to a project: on the project, choose the categories that go to it. Putting a transaction under one of them fills in the project, however the category was set.\n- When you link, Orbit offers to tag that category's past transactions that have no project.\n- Pick a project right from the transaction view; picking one puts its categories first, outlined.\n- Reorder accounts in Wallet > Accounts by dragging the handle; Home follows the order.\n- The transaction card shows t",
+  "publishedAt": "2026-12-04T09:16:22Z"
 }

@@ -1,10 +1,10 @@
 {
-  "versionCode": 10,
-  "versionName": "0.3.1",
-  "apkUrl": "https://wanjawhoopie.github.io/orbit-updates/orbit-0.3.1.apk",
-  "sha256": "466669f14002abc51986601c04e9cdb3e9cde111ac3d9a1b96c4773d2520c561",
+  "versionCode": 11,
+  "versionName": "0.3.2",
+  "apkUrl": "https://wanjawhoopie.github.io/orbit-updates/orbit-0.3.2.apk",
+  "sha256": "cf078fde579ae599c628cd105291cea4dbc8a3685c1c5396b6eb79da59037ca3",
   "sizeBytes": 53603663,
   "minSdk": 26,
-  "notes": "Orbit 0.3.1\n\n- What's new now walks through 0.3.0 and 0.2.6: linking a category to a project, putting accounts in order, updates that finish on their own, the Wallet tab, ignoring codes and notices, Reports by account, and teaching an extra fee and a date.\n- Notifications show the Orbit mark instead of a message bubble.",
-  "publishedAt": "2026-12-04T10:26:59Z"
+  "notes": "Orbit 0.3.2\n\n- Accounts can use any currency: pick \"Add currency\" and type its three letters.\n- Teach format can create the missing account directly, already filled in.\n- Reports: no currency menu. Pick \"All RWF\", \"All USD\" or any account from the row under the title.\n- Periods everywhere: this month, last month, All time, or Custom to pick your own dates. Home's filters gain Custom too.\n- Home's filters show the first 10 categories, with More for the rest.\n- The inbox button is now a bell.\n- Pr",
+  "publishedAt": "2026-12-05T20:47:51Z"
 }

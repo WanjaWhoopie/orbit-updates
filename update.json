@@ -1,10 +1,10 @@
 {
-  "versionCode": 11,
-  "versionName": "0.3.2",
-  "apkUrl": "https://wanjawhoopie.github.io/orbit-updates/orbit-0.3.2.apk",
-  "sha256": "cf078fde579ae599c628cd105291cea4dbc8a3685c1c5396b6eb79da59037ca3",
-  "sizeBytes": 53603663,
+  "versionCode": 12,
+  "versionName": "0.3.3",
+  "apkUrl": "https://wanjawhoopie.github.io/orbit-updates/orbit-0.3.3.apk",
+  "sha256": "c9f466126adfa5572587c27b0cad7cdb33b7bd71059b97d533aa40157bf2e613",
+  "sizeBytes": 53636427,
   "minSdk": 26,
-  "notes": "Orbit 0.3.2\n\n- Accounts can use any currency: pick \"Add currency\" and type its three letters.\n- Teach format can create the missing account directly, already filled in.\n- Reports: no currency menu. Pick \"All RWF\", \"All USD\" or any account from the row under the title.\n- Periods everywhere: this month, last month, All time, or Custom to pick your own dates. Home's filters gain Custom too.\n- Home's filters show the first 10 categories, with More for the rest.\n- The inbox button is now a bell.\n- Pr",
-  "publishedAt": "2026-12-05T20:47:51Z"
+  "notes": "Orbit 0.3.3\n\n- Balance gaps: a transaction you add by hand now counts toward a gap when its date is within the gap's dates, whatever time you typed it in.\n- A message is no longer skipped as a duplicate only because it shares a reference, such as a card number, with an earlier one.\n- Teach format works in three short steps: Orbit fills in its guesses, and you check what it will record before saving.\n- Teach format: the date sits with the other tagged values, and Cancel and Save share one row.\n- ",
+  "publishedAt": "2026-12-13T15:11:07Z"
 }

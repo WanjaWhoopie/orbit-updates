@@ -1,10 +1,10 @@
 {
-  "versionCode": 12,
-  "versionName": "0.3.3",
-  "apkUrl": "https://wanjawhoopie.github.io/orbit-updates/orbit-0.3.3.apk",
-  "sha256": "c9f466126adfa5572587c27b0cad7cdb33b7bd71059b97d533aa40157bf2e613",
+  "versionCode": 13,
+  "versionName": "0.3.4",
+  "apkUrl": "https://wanjawhoopie.github.io/orbit-updates/orbit-0.3.4.apk",
+  "sha256": "70ce8e5743c6db75e7a834b052ec3c7c1acc2256be595198586cd0302ba22a5d",
   "sizeBytes": 53636427,
   "minSdk": 26,
-  "notes": "Orbit 0.3.3\n\n- Balance gaps: a transaction you add by hand now counts toward a gap when its date is within the gap's dates, whatever time you typed it in.\n- A message is no longer skipped as a duplicate only because it shares a reference, such as a card number, with an earlier one.\n- Teach format works in three short steps: Orbit fills in its guesses, and you check what it will record before saving.\n- Teach format: the date sits with the other tagged values, and Cancel and Save share one row.\n- ",
-  "publishedAt": "2026-12-13T15:11:07Z"
+  "notes": "Orbit 0.3.4\n\n- Balance gaps: a transaction you add by hand now closes the gap it explains, even when an earlier gap on the same day runs the same way.\n- Add transaction shows the open gaps on the chosen account and day. Tap \"Use this time\" to place the entry inside one.\n- Fixing a gap: \"Paste from SMS instead\" records the missing message with its own date, time and balance.\n- Going back keeps what you had set: the period on an account or project, your Reports choices, hidden balances and where y",
+  "publishedAt": "2026-12-13T20:59:03Z"
 }

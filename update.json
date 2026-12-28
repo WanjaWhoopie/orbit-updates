@@ -1,10 +1,10 @@
 {
-  "versionCode": 13,
-  "versionName": "0.3.4",
-  "apkUrl": "https://wanjawhoopie.github.io/orbit-updates/orbit-0.3.4.apk",
-  "sha256": "70ce8e5743c6db75e7a834b052ec3c7c1acc2256be595198586cd0302ba22a5d",
-  "sizeBytes": 53636427,
+  "versionCode": 14,
+  "versionName": "0.3.5",
+  "apkUrl": "https://wanjawhoopie.github.io/orbit-updates/orbit-0.3.5.apk",
+  "sha256": "a25574481932296e3a669d63f1c9a3016ce42a4bae9d2273a36af933d1bcd0b2",
+  "sizeBytes": 53636431,
   "minSdk": 26,
-  "notes": "Orbit 0.3.4\n\n- Balance gaps: a transaction you add by hand now closes the gap it explains, even when an earlier gap on the same day runs the same way.\n- Add transaction shows the open gaps on the chosen account and day. Tap \"Use this time\" to place the entry inside one.\n- Fixing a gap: \"Paste from SMS instead\" records the missing message with its own date, time and balance.\n- Going back keeps what you had set: the period on an account or project, your Reports choices, hidden balances and where y",
-  "publishedAt": "2026-12-13T20:59:03Z"
+  "notes": "Orbit 0.3.5\n\n- Balance gaps: messages recorded in the wrong order no longer show as gaps when their balances add up in another order. Nothing to fix or delete: such gaps close on their own, and your transactions and their times stay as they are. A transaction that is really missing still shows as a gap.",
+  "publishedAt": "2026-12-28T17:14:47Z"
 }

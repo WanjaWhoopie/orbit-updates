@@ -1,10 +1,10 @@
 {
-  "versionCode": 14,
-  "versionName": "0.3.5",
-  "apkUrl": "https://wanjawhoopie.github.io/orbit-updates/orbit-0.3.5.apk",
-  "sha256": "a25574481932296e3a669d63f1c9a3016ce42a4bae9d2273a36af933d1bcd0b2",
-  "sizeBytes": 53636431,
+  "versionCode": 15,
+  "versionName": "0.3.6",
+  "apkUrl": "https://wanjawhoopie.github.io/orbit-updates/orbit-0.3.6.apk",
+  "sha256": "49e880d7ce98826ca32da4ecd49be7000a6a9fe0a9b58bbd7d0c9bad9c7fa85b",
+  "sizeBytes": 53636471,
   "minSdk": 26,
-  "notes": "Orbit 0.3.5\n\n- Balance gaps: messages recorded in the wrong order no longer show as gaps when their balances add up in another order. Nothing to fix or delete: such gaps close on their own, and your transactions and their times stay as they are. A transaction that is really missing still shows as a gap.",
-  "publishedAt": "2026-12-28T17:14:47Z"
+  "notes": "Orbit 0.3.6\n\n- Orbit no longer asks for phone hardware, so tablets without a SIM count as supported. Paste a message or add transactions by hand there.\n- The download page is new: install steps, what's new, and English or French.",
+  "publishedAt": "2026-12-28T18:44:47Z"
 }

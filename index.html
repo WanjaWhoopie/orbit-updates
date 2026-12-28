@@ -1,33 +1,205 @@
 <!doctype html>
+<!-- Orbit's public download page. The release workflow copies this file and the
+     app's Figtree font to the orbit-updates Pages repo with every release. The
+     version, size, notes and checksum are read from update.json next to it. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Orbit downloads</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; font-src 'self'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Download Orbit</title>
+<meta name="description" content="Orbit logs your mobile-money and bank SMS on your phone. Download it for Android 8 or newer.">
+<meta name="theme-color" content="#316d51">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='20 20 68 68'%3E%3Crect x='20' y='20' width='68' height='68' rx='18' fill='%23faf7f1'/%3E%3Cpath fill='%2315432f' fill-rule='evenodd' d='M30.5 54a23.5 23.5 0 1 0 47 0a23.5 23.5 0 1 0-47 0ZM37.5 54a16.5 16.5 0 1 0 33 0a16.5 16.5 0 1 0-33 0Z'/%3E%3Ccircle cx='54' cy='54' r='7.5' fill='%2315432f'/%3E%3Ccircle cx='68.6' cy='39.9' r='9.5' fill='%23faf7f1'/%3E%3Ccircle cx='68.6' cy='39.9' r='6' fill='%2315432f'/%3E%3C/svg%3E">
 <style>
-  body { font: 16px/1.5 system-ui, sans-serif; max-width: 36rem; margin: 2rem auto; padding: 0 16px; }
-  a.button { display: inline-block; padding: .75rem 1.25rem; border-radius: 999px; background: #2e5bff; color: #fff; text-decoration: none; }
-  code { word-break: break-all; }
+@font-face { font-family: Figtree; src: url(figtree.ttf) format("truetype"); font-weight: 300 900; font-display: swap; }
+:root { color-scheme: light; }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #eef0f2; color: #1b1d1c; font: 16px/1.5 Figtree, system-ui, sans-serif; }
+h1, h2, p, ol { margin: 0; }
+.w { max-width: 1000px; margin: auto; padding: 24px 20px; }
+.top { background: linear-gradient(135deg, #316d51, #24513c); color: #fff; }
+.top .w { padding-bottom: 0; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; }
+.logo svg { width: 40px; height: 40px; border-radius: 11px; background: #faf7f1; }
+.langs { display: flex; gap: 4px; }
+.langs button { min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: none; color: #d3e5da; font: inherit; font-weight: 600; cursor: pointer; }
+.langs button[aria-pressed=true] { background: rgb(255 255 255 / .16); color: #fff; }
+h1 { font-size: 34px; line-height: 1.08; font-weight: 800; }
+.lead { color: #d3e5da; margin-top: 12px; }
+.btn { display: flex; align-items: center; justify-content: center; min-height: 56px; margin-top: 20px; padding: 0 24px; border-radius: 16px; background: #fff; color: #24513c; font-size: 18px; font-weight: 700; text-decoration: none; }
+.btn:not([href]) { opacity: .7; }
+.meta { margin-top: 10px; font-size: 14px; color: #d3e5da; }
+.qr { display: none; }
+:focus-visible { outline: 3px solid #1b1d1c; outline-offset: 2px; }
+.top :focus-visible { outline-color: #fff; }
+.phone { width: 236px; height: 300px; margin: 26px auto 0; padding: 18px 12px 0; overflow: hidden; border: 7px solid #141614; border-bottom: 0; border-radius: 34px 34px 0 0; background: #eef0f2; color: #1b1d1c; font-size: 12px; }
+.bal { padding: 12px; border-radius: 16px; background: linear-gradient(135deg, #ffcc00, #c79c00); }
+.bal b { display: block; font-size: 23px; line-height: 1.2; }
+.rows { margin-top: 12px; padding: 2px 12px; border-radius: 16px; background: #fff; }
+.rows div { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #eae9e3; }
+.rows span { display: block; color: #565c57; font-size: 11px; }
+.out { color: #a64a3f; font-weight: 700; }
+.in { color: #1f6b4a; font-weight: 700; }
+.cards { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.side { display: grid; gap: 12px; }
+.card, details { background: #fff; border-radius: 22px; padding: 20px; }
+h2 { margin-bottom: 12px; font-size: 18px; line-height: 1.3; font-weight: 700; }
+.card p, .card ul, details p { color: #565c57; font-size: 15px; }
+.card ul { margin: 0; padding-left: 18px; }
+.card li + li { margin-top: 6px; }
+ol { padding: 0; list-style: none; counter-reset: s; }
+ol li { counter-increment: s; position: relative; padding: 0 0 16px 44px; }
+ol li:last-child { padding-bottom: 0; }
+ol li + li { margin-top: 0; }
+ol li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: #dce9df; color: #24513c; font-size: 15px; font-weight: 700; }
+ol b { display: block; }
+ol span { color: #565c57; font-size: 15px; }
+details { border-radius: 16px; padding: 0 20px; }
+summary { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 600; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 20px; color: #565c57; }
+details[open] summary::after { content: "\2212"; }
+details p { padding-bottom: 18px; }
+code { display: block; margin-top: 8px; overflow-wrap: anywhere; color: #1b1d1c; font-size: 14px; }
+@media (min-width: 760px) {
+  .w { padding: 44px 40px; }
+  h1 { font-size: 50px; }
+  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: end; }
+  .hero > div:first-child { padding-bottom: 40px; }
+  .btn { display: inline-flex; }
+  .phone { width: 270px; height: 400px; margin-top: 0; }
+  .cards { grid-template-columns: 1fr 1fr; gap: 20px; }
+}
+/* A mouse means a computer: offer a way to get the page onto the phone. */
+@media (min-width: 760px) and (hover: hover) and (pointer: fine) {
+  .qr { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
+  .qr svg { flex: none; width: 112px; height: 112px; border-radius: 12px; background: #fff; }
+  .qr p { max-width: 22ch; color: #d3e5da; }
+}
 </style>
 </head>
 <body>
-<h1>Orbit</h1>
-<p id="latest">Latest release: see <a href="update.json">update.json</a>.</p>
-<p>Once installed, Orbit checks for updates itself.</p>
+<header class="top"><div class="w">
+  <div class="bar">
+    <div class="logo"><svg viewBox="20 20 68 68" aria-hidden="true"><path fill="#15432f" fill-rule="evenodd" d="M30.5 54a23.5 23.5 0 1 0 47 0a23.5 23.5 0 1 0-47 0ZM37.5 54a16.5 16.5 0 1 0 33 0a16.5 16.5 0 1 0-33 0Z"/><circle cx="54" cy="54" r="7.5" fill="#15432f"/><circle cx="68.6" cy="39.9" r="9.5" fill="#faf7f1"/><circle cx="68.6" cy="39.9" r="6" fill="#15432f"/></svg>Orbit</div>
+    <div class="langs"><button type="button" lang="en" data-lang="en" aria-pressed="true">English</button><button type="button" lang="fr" data-lang="fr" aria-pressed="false">Français</button></div>
+  </div>
+  <div class="hero">
+    <div>
+      <h1 data-t="title">Your money, read from your SMS</h1>
+      <p class="lead" data-t="lead">Orbit logs mobile-money and bank messages on your phone. Your transactions are never sent anywhere.</p>
+      <a class="btn" id="get" data-t="get">Download Orbit</a>
+      <p class="meta" id="meta" role="status" data-t="need">For Android 8 or newer.</p>
+      <div class="qr"><svg viewBox="-3 -3 39 39" role="img" aria-label="QR code" shape-rendering="crispEdges"><path d="M0 0h7v1h-7zM11 0h1v1h-1zM14 0h2v1h-2zM18 0h2v1h-2zM21 0h1v1h-1zM23 0h1v1h-1zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h2v1h-2zM12 1h1v1h-1zM15 1h1v1h-1zM17 1h1v1h-1zM23 1h2v1h-2zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h1v1h-1zM11 2h2v1h-2zM14 2h1v1h-1zM16 2h2v1h-2zM19 2h2v1h-2zM23 2h2v1h-2zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM12 3h2v1h-2zM17 3h1v1h-1zM21 3h1v1h-1zM23 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h3v1h-3zM16 4h1v1h-1zM19 4h1v1h-1zM23 4h2v1h-2zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM17 5h2v1h-2zM20 5h1v1h-1zM22 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM14 7h1v1h-1zM17 7h5v1h-5zM0 8h1v1h-1zM3 8h1v1h-1zM5 8h2v1h-2zM8 8h2v1h-2zM11 8h3v1h-3zM15 8h2v1h-2zM19 8h1v1h-1zM21 8h1v1h-1zM23 8h3v1h-3zM27 8h1v1h-1zM1 9h3v1h-3zM7 9h2v1h-2zM11 9h1v1h-1zM16 9h1v1h-1zM24 9h4v1h-4zM31 9h2v1h-2zM0 10h3v1h-3zM4 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM10 10h3v1h-3zM17 10h1v1h-1zM19 10h1v1h-1zM21 10h2v1h-2zM24 10h5v1h-5zM30 10h1v1h-1zM32 10h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM8 11h1v1h-1zM11 11h2v1h-2zM14 11h1v1h-1zM16 11h2v1h-2zM19 11h1v1h-1zM23 11h1v1h-1zM25 11h2v1h-2zM28 11h2v1h-2zM31 11h1v1h-1zM0 12h3v1h-3zM4 12h3v1h-3zM8 12h2v1h-2zM11 12h2v1h-2zM15 12h1v1h-1zM23 12h1v1h-1zM25 12h3v1h-3zM29 12h1v1h-1zM32 12h1v1h-1zM1 13h1v1h-1zM3 13h2v1h-2zM8 13h1v1h-1zM15 13h2v1h-2zM22 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM28 13h2v1h-2zM31 13h2v1h-2zM0 14h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM11 14h1v1h-1zM13 14h2v1h-2zM17 14h2v1h-2zM20 14h1v1h-1zM22 14h2v1h-2zM25 14h5v1h-5zM31 14h1v1h-1zM1 15h5v1h-5zM8 15h1v1h-1zM12 15h2v1h-2zM15 15h1v1h-1zM17 15h3v1h-3zM21 15h1v1h-1zM23 15h2v1h-2zM26 15h1v1h-1zM31 15h1v1h-1zM1 16h1v1h-1zM4 16h3v1h-3zM9 16h1v1h-1zM12 16h1v1h-1zM17 16h1v1h-1zM19 16h4v1h-4zM24 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM31 16h1v1h-1zM0 17h4v1h-4zM12 17h2v1h-2zM18 17h1v1h-1zM21 17h1v1h-1zM23 17h2v1h-2zM27 17h1v1h-1zM29 17h1v1h-1zM0 18h4v1h-4zM6 18h1v1h-1zM8 18h3v1h-3zM13 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM22 18h1v1h-1zM24 18h3v1h-3zM30 18h3v1h-3zM0 19h4v1h-4zM8 19h5v1h-5zM16 19h3v1h-3zM21 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM31 19h2v1h-2zM1 20h1v1h-1zM4 20h3v1h-3zM9 20h1v1h-1zM16 20h4v1h-4zM22 20h1v1h-1zM24 20h2v1h-2zM27 20h1v1h-1zM31 20h2v1h-2zM4 21h1v1h-1zM7 21h1v1h-1zM10 21h2v1h-2zM15 21h6v1h-6zM22 21h1v1h-1zM24 21h3v1h-3zM29 21h4v1h-4zM0 22h4v1h-4zM5 22h4v1h-4zM12 22h2v1h-2zM15 22h1v1h-1zM20 22h3v1h-3zM24 22h1v1h-1zM26 22h2v1h-2zM29 22h2v1h-2zM32 22h1v1h-1zM1 23h1v1h-1zM3 23h2v1h-2zM7 23h1v1h-1zM9 23h2v1h-2zM12 23h1v1h-1zM16 23h1v1h-1zM21 23h2v1h-2zM24 23h1v1h-1zM28 23h2v1h-2zM32 23h1v1h-1zM0 24h1v1h-1zM3 24h4v1h-4zM8 24h1v1h-1zM10 24h2v1h-2zM14 24h4v1h-4zM19 24h3v1h-3zM24 24h6v1h-6zM31 24h1v1h-1zM8 25h1v1h-1zM13 25h1v1h-1zM19 25h2v1h-2zM22 25h3v1h-3zM28 25h2v1h-2zM32 25h1v1h-1zM0 26h7v1h-7zM10 26h2v1h-2zM13 26h1v1h-1zM21 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h4v1h-4zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM12 27h2v1h-2zM15 27h2v1h-2zM19 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM9 28h3v1h-3zM13 28h1v1h-1zM16 28h1v1h-1zM19 28h1v1h-1zM22 28h1v1h-1zM24 28h6v1h-6zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h2v1h-2zM11 29h5v1h-5zM17 29h1v1h-1zM19 29h2v1h-2zM23 29h1v1h-1zM26 29h1v1h-1zM28 29h2v1h-2zM31 29h1v1h-1zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM9 30h1v1h-1zM11 30h2v1h-2zM14 30h1v1h-1zM18 30h1v1h-1zM21 30h1v1h-1zM24 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM11 31h2v1h-2zM14 31h4v1h-4zM21 31h1v1h-1zM24 31h1v1h-1zM29 31h1v1h-1zM0 32h7v1h-7zM8 32h3v1h-3zM14 32h1v1h-1zM20 32h2v1h-2zM24 32h2v1h-2zM28 32h2v1h-2zM31 32h1v1h-1z"/></svg><p data-t="scan">On a computer? Scan this with your phone to open this page there.</p></div>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="bal">MTN MoMo<b>48,930 RWF</b><span data-t="momo">Mobile money</span></div>
+      <div class="rows">
+        <div><p><b data-t="r1">Corner Bakery</b><span data-t="c1">Food</span></p><p class="out">−3,000</p></div>
+        <div><p><b data-t="r2">Salary</b><span data-t="c2">Income</span></p><p class="in">+200,000</p></div>
+        <div><p><b data-t="r3">Airtime</b><span data-t="c3">Phone</span></p><p class="out">−1,000</p></div>
+        <div><p><b data-t="r4">Green Market</b><span data-t="c4">Groceries</span></p><p class="out">−6,500</p></div>
+        <div><p><b data-t="r5">Bus card</b><span data-t="c5">Transport</span></p><p class="out">−2,000</p></div>
+      </div>
+    </div>
+  </div>
+</div></header>
+<main class="w"><div class="cards">
+  <section class="card">
+    <h2 data-t="how">How to install</h2>
+    <ol>
+      <li><b data-t="s1">Download the file</b><span data-t="s1b">Tap the button. If your browser warns about this type of file, choose to keep it.</span></li>
+      <li><b data-t="s2">Open it and allow the install</b><span data-t="s2b">Android asks once for permission to install from your browser.</span></li>
+      <li><b data-t="s3">Open Orbit and choose a PIN</b><span data-t="s3b">Then pick the SMS senders it may read. Orbit tells you when there is an update.</span></li>
+    </ol>
+  </section>
+  <div class="side">
+    <section class="card" id="news" hidden><h2 data-t="news">What's new</h2><ul id="notes" lang="en"></ul></section>
+    <details><summary data-t="blocked">SMS access is blocked?</summary><p data-t="blockedb">Newer Android versions can block SMS access for apps installed from a browser. Open your phone's Settings, then Apps, then Orbit. Tap the three dots at the top and choose Allow restricted settings. Then open Orbit again.</p></details>
+    <details id="check" hidden><summary data-t="check">Check the file (SHA-256)</summary><p><span data-t="checkb">The file you downloaded should have exactly this checksum:</span><code id="sha"></code></p></details>
+  </div>
+</div></main>
 <script>
-  fetch("update.json", { cache: "no-store" }).then(r => r.json()).then(u => {
+{
+  const FR = {
+    title: "Votre argent, lu dans vos SMS",
+    lead: "Orbit enregistre sur votre téléphone les messages de votre mobile money et de votre banque. Vos transactions ne sont jamais envoyées ailleurs.",
+    get: "Télécharger Orbit",
+    need: "Pour Android 8 ou plus récent.",
+    scan: "Sur un ordinateur ? Scannez ce code avec votre téléphone pour y ouvrir cette page.",
+    momo: "Mobile money",
+    r1: "Boulangerie", c1: "Alimentation", r2: "Salaire", c2: "Revenu", r3: "Crédit d'appel", c3: "Téléphone",
+    r4: "Marché vert", c4: "Courses", r5: "Carte de bus", c5: "Transport",
+    how: "Comment l'installer",
+    s1: "Téléchargez le fichier", s1b: "Touchez le bouton. Si votre navigateur vous met en garde contre ce type de fichier, choisissez de le conserver.",
+    s2: "Ouvrez-le et autorisez l'installation", s2b: "Android demande une seule fois l'autorisation d'installer depuis votre navigateur.",
+    s3: "Ouvrez Orbit et choisissez un code PIN", s3b: "Indiquez ensuite les expéditeurs de SMS qu'Orbit peut lire. Orbit vous prévient quand une mise à jour est disponible.",
+    news: "Nouveautés",
+    blocked: "L'accès aux SMS est bloqué ?", blockedb: "Les versions récentes d'Android peuvent bloquer l'accès aux SMS pour les applications installées depuis un navigateur. Ouvrez les Paramètres du téléphone, puis Applications, puis Orbit. Touchez les trois points en haut et choisissez Autoriser les paramètres restreints. Ouvrez ensuite Orbit à nouveau.",
+    check: "Vérifier le fichier (SHA-256)", checkb: "Le fichier téléchargé doit avoir exactement cette somme de contrôle :",
+    page: "Télécharger Orbit",
+    failed: "La dernière version n'a pas pu être chargée. Vérifiez votre connexion et rechargez la page.",
+  };
+  const EN = { page: "Download Orbit", failed: "The latest version could not be loaded. Check your connection and reload the page." };
+  const spots = document.querySelectorAll("[data-t]");
+  spots.forEach(e => { EN[e.dataset.t] = e.textContent; });
+  const $ = id => document.getElementById(id);
+  const ANDROID = { 26: "8", 27: "8.1", 28: "9", 29: "10", 30: "11", 31: "12", 32: "12", 33: "13", 34: "14", 35: "15", 36: "16" };
+  let lang = "en", release = null, failed = false;
+
+  function show() {
+    const t = lang === "fr" ? FR : EN;
+    document.documentElement.lang = lang;
+    document.title = t.page;
+    spots.forEach(e => { e.textContent = t[e.dataset.t]; });
+    document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+    if (failed) $("meta").textContent = t.failed;
+    if (!release) return;
+    const size = Math.round(release.sizeBytes / 1e6);
+    $("get").textContent = t.get + " " + release.versionName;
+    $("meta").textContent = (size > 0 ? size + (lang === "fr" ? " Mo. " : " MB. ") : "") +
+      t.need.replace("8", ANDROID[release.minSdk] || "8");
+    $("news").querySelector("h2").textContent = t.news + (lang === "fr" ? " de la version " : " in ") + release.versionName;
+  }
+
+  function load(u) {
+    // Only ever link to a file on this same site.
     const base = new URL(".", location.href).href;
-    if (typeof u.apkUrl !== "string" || !u.apkUrl.startsWith(base)) return;
-    const p = document.getElementById("latest");
-    p.textContent = "";
-    const a = document.createElement("a");
-    a.className = "button"; a.href = u.apkUrl;
-    a.textContent = "Download Orbit " + u.versionName;
-    const s = document.createElement("p");
-    s.innerHTML = "SHA-256: <code></code>";
-    s.querySelector("code").textContent = u.sha256;
-    p.append(a, s);
-  }).catch(() => {});
+    if (typeof u.apkUrl !== "string" || !u.apkUrl.startsWith(base) || typeof u.versionName !== "string") throw new Error("feed");
+    release = u;
+    $("get").href = u.apkUrl;
+    // The feed cuts notes at 500 characters: leave out a last point cut short.
+    const notes = typeof u.notes === "string" ? u.notes : "";
+    const points = notes.split("\n").filter(l => l.startsWith("- ")).map(l => l.slice(2).trim());
+    if (notes.length >= 500 && points.length > 1) points.pop();
+    for (const point of points) {
+      const li = document.createElement("li");
+      li.textContent = point;
+      $("notes").append(li);
+    }
+    $("news").hidden = points.length === 0;
+    if (/^[0-9a-f]{64}$/.test(u.sha256)) { $("sha").textContent = u.sha256; $("check").hidden = false; }
+  }
+
+  let saved = null;
+  try { saved = localStorage.getItem("lang"); } catch { /* private mode */ }
+  const wanted = saved || (navigator.languages || [navigator.language]).map(l => String(l).slice(0, 2)).find(l => l === "fr" || l === "en");
+  if (wanted === "fr") lang = "fr";
+  document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
+    lang = b.dataset.lang;
+    try { localStorage.setItem("lang", lang); } catch { /* private mode */ }
+    show();
+  }));
+  show();
+  fetch("update.json", { cache: "no-store" })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(load)
+    .catch(() => { release = null; failed = true; })
+    .then(show);
+}
 </script>
 </body>
 </html>

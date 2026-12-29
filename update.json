@@ -1,10 +1,10 @@
 {
-  "versionCode": 15,
-  "versionName": "0.3.6",
-  "apkUrl": "https://wanjawhoopie.github.io/orbit-updates/orbit-0.3.6.apk",
-  "sha256": "49e880d7ce98826ca32da4ecd49be7000a6a9fe0a9b58bbd7d0c9bad9c7fa85b",
-  "sizeBytes": 53636471,
+  "versionCode": 16,
+  "versionName": "0.3.7",
+  "apkUrl": "https://wanjawhoopie.github.io/orbit-updates/orbit-0.3.7.apk",
+  "sha256": "b9f567e89151b6818b7cdf2434ffc6bed16ef11f76a8154b507240d0249c2b54",
+  "sizeBytes": 53669235,
   "minSdk": 26,
-  "notes": "Orbit 0.3.6\n\n- Orbit no longer asks for phone hardware, so tablets without a SIM count as supported. Paste a message or add transactions by hand there.\n- The download page is new: install steps, what's new, and English or French.",
-  "publishedAt": "2026-12-28T18:44:47Z"
+  "notes": "Orbit 0.3.7\n\n- Editing an account no longer wipes its starting balance.\n- A second payment of the same amount is no longer skipped. Import past messages to recover missed ones.\n- Deleted transactions stay deleted after an import.\n- Typing 5,000 is five thousand, not five.\n- A half-typed transaction and its receipt photo survive the lock.\n- Possible matches: clearer choices, fewer wrong suggestions.\n- Safer backups, exports and CSV import.\n- Delete all data now leaves Orbit empty.\n- Long statemen",
+  "publishedAt": "2026-12-29T17:29:34Z"
 }
